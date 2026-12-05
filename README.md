@@ -4,7 +4,6 @@
 
 ![version](https://img.shields.io/badge/version-1.0-blue)
 ![platform](https://img.shields.io/badge/platform-Windows-lightgrey)
-![python](https://img.shields.io/badge/python-3.8%2B-green)
 ![license](https://img.shields.io/badge/©-2026%20Morsli%20Hammou-informational)
 
 > 🇩🇿 برنامج للتحقق الزلزالي وفق الكود الجزائري **RPA 2024**، يستقبل نتائج التحليل من Robot أو ETABS ويُنتج مذكرة حساب بصيغة Word.
@@ -35,27 +34,15 @@
 
 ---
 
-## 📥 Installation
+## 📥 Téléchargement et installation
 
-### Version installable (recommandée)
-1. Téléchargez `STRUCTIVA_SEISMO_Setup.exe` depuis la page [**Releases**](../../releases).
+1. Rendez-vous sur la page [**Releases**](../../releases) et téléchargez `STRUCTIVA_SEISMO_Setup.exe`.
 2. Lancez l'installateur et suivez les étapes.
+3. Démarrez **STRUCTIVA SEISMO** depuis le menu Démarrer ou le raccourci du bureau.
 
-### Depuis les sources
-```bash
-git clone https://github.com/hammoumorsli/<nom-du-depot>.git
-cd <nom-du-depot>
-pip install -r requirements.txt
-python main.py
-```
-Prérequis : **Python 3.8+**, PyQt5, Matplotlib, python-docx.
+**Configuration requise** : Windows 7 / 8 / 10 / 11. Aucune installation de Python n'est nécessaire.
 
-### Générer l'exécutable et l'installateur
-```bat
-build.bat
-```
-- `build.bat` utilise **PyInstaller** (`--onedir`).
-- `installer.iss` se compile avec **Inno Setup 7**.
+> ℹ️ Si Windows SmartScreen affiche un avertissement (éditeur non reconnu), cliquez sur *Informations complémentaires* puis *Exécuter quand même*.
 
 ---
 
@@ -66,26 +53,6 @@ build.bat
 3. Cliquez sur **RUN** pour afficher les résultats.
 4. Le cas échéant, remplissez les tableaux **Diaphragme** et **Effet de noyau**.
 5. Menu **Fichier → Exporter la note de calcul** pour obtenir le `.docx`.
-
----
-
-## 🧱 Architecture
-
-```
-STRUCTIVA SEISMO/
-├── engine/        # calculs purs, sans interface (modele, verifications, sismique)
-├── gui/           # PyQt5 : fenêtre principale, adaptateurs Robot/ETABS, splash, canvases
-├── report/        # génération de la note de calcul (.docx)
-├── UI/            # fichier Qt Designer
-├── tests/         # tests unitaires
-├── build.bat      # PyInstaller
-└── installer.iss  # Inno Setup
-```
-
-Le moteur de calcul est séparé de l'interface : il est testable sans PyQt.
-```bash
-python -m unittest discover -s tests
-```
 
 ---
 
